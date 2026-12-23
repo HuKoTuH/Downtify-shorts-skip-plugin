@@ -1,0 +1,17 @@
+services:
+  shorts-skip:
+    build: .
+    container_name: downtify-shorts-skip
+    restart: unless-stopped
+    environment:
+      DOWNTIFY_URL: http://downtify:8000
+      DOWNTIFY_USERNAME: ${DOWNTIFY_USERNAME}
+      DOWNTIFY_PASSWORD: ${DOWNTIFY_PASSWORD}
+      POLL_SECONDS: "5"
+    networks:
+      - downtify
+
+networks:
+  downtify:
+    external: true
+    name: downtify_default
